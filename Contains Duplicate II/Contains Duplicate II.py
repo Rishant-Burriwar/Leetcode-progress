@@ -7,11 +7,17 @@
 # @lc code=start
 class Solution(object):
     def containsNearbyDuplicate(self, nums, k):
-        """
-        :type nums: List[int]
-        :type k: int
-        :rtype: bool
-        """
+        table ={}
+        n = len(nums)
+        for i in range(0,n):
+            if nums[i] not in table:
+                table[nums[i]] = i
+            else:
+                if abs(i - table[nums[i]])<=k:
+                    return True
+                else:
+                    table[nums[i]] = i
+        return False
         
 # @lc code=end
 
